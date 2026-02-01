@@ -23,7 +23,6 @@ export default function InternshipListing() {
   const [applications, setApplications] = useState([]);
   const [applicationsLoading, setApplicationsLoading] = useState(false);
   const [applicationsError, setApplicationsError] = useState(null);
-  const [isVisited, setIsVisited] = useState();
   const navigate = useNavigate();
 
   const itemsPerPage = 10;
@@ -48,7 +47,7 @@ export default function InternshipListing() {
     fetchJobs();
   }, []);
 
-  const fetchApplicationsForJob = async (jobId, isVisited) => {
+  const fetchApplicationsForJob = async (jobId, visitedStatus) => {
     setApplicationsLoading(true);
     setApplicationsError(null);
 
@@ -57,7 +56,7 @@ export default function InternshipListing() {
         jobId,
         "Internship",
         "Applied",
-        isVisited
+        visitedStatus
       );
 
       setApplications(res?.data || []);
@@ -69,7 +68,6 @@ export default function InternshipListing() {
       setApplicationsLoading(false);
     }
   };
-
 
   const handleDelete = async (jobId) => {
     try {
@@ -142,14 +140,12 @@ export default function InternshipListing() {
     setShowJobDetail(true);
   };
 
-
   const showNewApplications = async (job) => {
     setSelectedJob(job);
     setIsVisited("true"); // frontend flag = new
     await fetchApplicationsForJob(job._id, false);
     setShowJobDetail(true);
   };
-
 
   const handleBackToList = () => {
     setSelectedJob(null);
@@ -180,14 +176,9 @@ export default function InternshipListing() {
 
   // If showing job detail, render the detail view
   if (showJobDetail && selectedJob) {
+    const jobRole = displayAllJobRoles(selectedJob);
+    
     return (
-<<<<<<< HEAD
-      <ApplicantDetails
-        job={selectedJob}
-        isVisited={isVisited}
-        onClose={() => onClose()}
-      />
-=======
       <div className="min-h-screen bg-gradient-to-br from-[#667eea]/10 via-[#f093fb]/5 to-[#764ba2]/10">
         <div className="container mx-auto px-4 py-8 pt-20">
           <div className="bg-white/90 backdrop-blur-sm border border-gray-100 rounded-2xl shadow-lg p-6">
@@ -263,7 +254,6 @@ export default function InternshipListing() {
           </div>
         </div>
       </div>
->>>>>>> preprod
     );
   }
 
@@ -383,13 +373,8 @@ export default function InternshipListing() {
 
                       {/* Applications - col-span-2 */}
                       <div 
-<<<<<<< HEAD
                         className="col-span-2 text-center cursor-pointer group"
-                        onClick={() => handleView(job)}
-=======
-                        className="col-span-1 text-center cursor-pointer group"
                         onClick={() => showNewApplications(job)}
->>>>>>> preprod
                       >
                         <span className="inline-flex items-center justify-center w-8 h-8 bg-gradient-to-r from-green-100 to-green-50 text-green-700 rounded-full text-sm font-medium group-hover:scale-110 transition-transform">
                           {job?.applicationCount || 0}
@@ -400,7 +385,7 @@ export default function InternshipListing() {
                       <div className="col-span-3">
                         <div className="flex items-center justify-center gap-2">
                           <button
-                            onClick={() => showNewApplication(job)}
+                            onClick={() => handleViewApplications(job)}
                             className="p-2 bg-gradient-to-r from-gray-100 to-white border border-gray-200 text-gray-600 rounded-lg hover:bg-gray-50 hover:text-[#667eea] hover:border-[#667eea]/50 transition-all duration-200"
                             title="View Applications"
                           >
